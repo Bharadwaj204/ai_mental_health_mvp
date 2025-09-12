@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  // Anonymized ID
+  userId    String   @unique
+}
+
+model MoodEntry {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  userId    String
+  mood      String
+  note      String?
+}
+
+model Resource {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  url         String
+  category    String
+}
