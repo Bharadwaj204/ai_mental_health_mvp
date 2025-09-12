@@ -29,6 +29,22 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.get('/welcome', (req, res) => {
+  // Log request metadata
+  const timestamp = new Date().toISOString();
+  const method = req.method;
+  const path = req.path;
+  const userAgent = req.get('User-Agent') || 'Unknown';
+  const ip = req.ip || req.connection.remoteAddress || 'Unknown';
+
+  console.log(`[${timestamp}] ${method} ${path} - IP: ${ip} - User-Agent: ${userAgent}`);
+
+  res.json({
+    message: 'Welcome to the AI Mental Health MVP API!',
+    timestamp: timestamp
+  });
+});
+
 app.listen(port, () => {
   console.log(`Backend server running on http://localhost:${port}`);
 });
