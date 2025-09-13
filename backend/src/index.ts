@@ -6,6 +6,9 @@ import chatRouter from './routes/chat';
 import analyzeRouter from './routes/analyze';
 import searchRouter from './routes/search';
 import voiceRouter from './routes/voice';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5000;

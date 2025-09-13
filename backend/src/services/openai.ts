@@ -1,10 +1,15 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
+const allowRealCalls = process.env.ALLOW_REAL_OPENAI_CALLS === 'true';
+
+const openai = allowRealCalls ? new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
-});
+}) : null;
 
 export async function chat(message: string): Promise<string> {
+  if (!allowRealCalls) {
+    return 'I am here to support you. Please seek professional help if needed.';
+  }
   try {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
@@ -19,6 +24,9 @@ export async function chat(message: string): Promise<string> {
 }
 
 export async function classifyMood(text: string): Promise<string> {
+  if (!allowRealCalls) {
+    return 'neutral';
+  }
   try {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
@@ -36,6 +44,9 @@ export async function classifyMood(text: string): Promise<string> {
 }
 
 export async function embed(text: string): Promise<number[]> {
+  if (!allowRealCalls) {
+    return [];
+  }
   try {
     const response = await openai.embeddings.create({
       model: 'text-embedding-3-small',
@@ -49,6 +60,9 @@ export async function embed(text: string): Promise<number[]> {
 }
 
 export async function whisper(audioBuffer: Buffer): Promise<string> {
+  if (!allowRealCalls) {
+    return 'Mock transcription.';
+  }
   try {
     const response = await openai.audio.transcriptions.create({
       file: new File([audioBuffer], 'audio.wav', { type: 'audio/wav' }),
